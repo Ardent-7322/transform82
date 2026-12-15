@@ -9,8 +9,8 @@ const END = '2027-03-07';
 const CALORIES = 2550;
 const PROTEIN = 110;
 const WATER_GOAL = 3000;
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseUrl = (() => { try { return new URL(import.meta.env.VITE_SUPABASE_URL.trim()).origin; } catch { return ''; } })();
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 const mealPlan = [
