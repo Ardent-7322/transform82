@@ -10,7 +10,7 @@ const CALORIES = 2550;
 const PROTEIN = 110;
 const WATER_GOAL = 3000;
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = (() => { try { return new URL(import.meta.env.VITE_SUPABASE_URL.trim()).origin; } catch { return ''; } })();
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 const mealPlan = [
