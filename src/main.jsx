@@ -69,7 +69,7 @@ function App() {
   const [mobileMenu,setMobileMenu] = useState(false);
   const key = session?.user.id || 'local';
   const log = allLogs[selectedDate] || emptyLog(selectedDate);
-  const workout = useMemo(()=>getWorkout(selectedDate),[selectedDate]);
+ const workout = useMemo(()=>sessions[allLogs[selectedDate]?.session]||getWorkout(selectedDate),[selectedDate,allLogs]);
   const dates = useMemo(()=>dateRange(),[]);
   const dayNumber = daysBetween(START,selectedDate)+1;
   const mealDone = mealPlan.filter(m=>log.meals?.[m.id]).length;
@@ -171,6 +171,7 @@ function App() {
 
 function Metric({icon:Icon,label,value,note,color}) { return <div className="metric-card"><div className={`metric-icon ${color}`}><Icon size={18}/></div><div><span className="muted small">{label}</span><strong>{value}</strong><small>{note}</small></div></div>; }
 function PanelTitle({icon:Icon,title,subtitle}) { return <div className="panel-title"><div className="panel-title-icon"><Icon size={18}/></div><div><h3>{title}</h3><p>{subtitle}</p></div></div>; }
+<select className="session-pick" aria-label="Choose workout" value={log.session||''} onChange={e=>updateLog({session:e.target.value,exercises:{}})}><option value="">Plan ke hisaab se</option>{Object.keys(sessions).map(k=><option key={k}>{k}</option>)}</select>
 function ProgressView({logs,dates,completedDays,avgWeight}) {
   const entries=dates.filter(d=>logs[d]?.weight).map(d=>({date:d,weight:Number(logs[d].weight)}));
   const first=entries[0]?.weight||56; const last=entries.at(-1)?.weight||56;
